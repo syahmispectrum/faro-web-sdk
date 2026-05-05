@@ -17,6 +17,7 @@ export function getEnvConfig(vars: Record<string, string | undefined>, nodeEnv?:
       host: vars['DEMO_SERVER_AGENT_HOST']! || vars['AGENT_HOST']!,
       portAppReceiver: vars['AGENT_PORT_APP_RECEIVER']!,
       portTraces: vars['TEMPO_PORT_OTLP_RECEIVER']!,
+      url: vars['DEMO_CLIENT_FARO_URL'] || `http://localhost:${vars['AGENT_PORT_APP_RECEIVER']}/collect`,
     },
     client: {
       packageName: vars['DEMO_CLIENT_PACKAGE_NAME']!,

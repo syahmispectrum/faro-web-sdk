@@ -13,8 +13,7 @@ import { env } from '../utils/env';
 
 export function initializeFaro(): Faro {
   const faro = coreInit({
-    url: `http://localhost:${env.faro.portAppReceiver}/collect`,
-    apiKey: env.faro.apiKey,
+    url: env.faro.url,
 
     instrumentations: [
       ...getWebInstrumentations({
@@ -29,10 +28,9 @@ export function initializeFaro(): Faro {
       }),
     ],
     app: {
-      name: env.client.packageName,
-      namespace: env.client.packageNamespace,
-      version: env.package.version,
-      environment: env.mode.name,
+      name: 'farotestapp',
+      version: '1.0.0',
+      environment: 'production',
     },
 
     trackResources: true,
